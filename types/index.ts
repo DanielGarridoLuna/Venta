@@ -33,7 +33,7 @@ export type Venta = {
   empleado_id: string;
   cliente_id?: string | null;
   total: number;
-  metodo_pago: 'efectivo' | 'tarjeta' | 'monedero' | 'mixto';
+  metodo_pago: 'efectivo' | 'tarjeta' | 'monedero';
   efectivo_recibido?: number | null;
   cambio?: number | null;
   estado?: 'completada' | 'cancelada' | 'pendiente';
@@ -56,3 +56,23 @@ export interface CartItem {
   cantidad: number;
   subtotal: number;
 }
+
+export type Cliente = {
+  id: string;
+  nombre: string;
+  telefono: string;
+  email: string | null;
+  auth_id?: string | null;
+  fecha_nacimiento?: string | null;
+  acepta_publicidad?: boolean;
+  activo?: boolean;
+  created_at?: string;
+  updated_at?: string;
+};
+
+export type Monedero = {
+  id: string;
+  cliente_id: string;
+  saldo_actual: number;
+  updated_at?: string;
+};

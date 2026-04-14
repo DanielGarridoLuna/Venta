@@ -40,7 +40,7 @@ export function CashPaymentModal({ isOpen, onClose, total, onConfirm }: CashPaym
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md bg-white">
         <DialogHeader>
           <DialogTitle className="text-2xl">Pago en Efectivo</DialogTitle>
         </DialogHeader>

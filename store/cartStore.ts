@@ -4,15 +4,18 @@ import { CartItem, Producto } from '@/types';
 
 interface CartStore {
   items: CartItem[];
+  clienteId: string | null;
   addItem: (producto: Producto) => void;
   removeItem: (productoId: string) => void;
   updateQuantity: (productoId: string, cantidad: number) => void;
   clearCart: () => void;
+  setClienteId: (clienteId: string | null) => void;
   getTotal: () => number;
 }
 
 export const useCartStore = create<CartStore>((set, get) => ({
   items: [],
+  clienteId: null,
   
   addItem: (producto: Producto) => {
     const { items } = get();
@@ -53,7 +56,9 @@ export const useCartStore = create<CartStore>((set, get) => ({
     });
   },
   
-  clearCart: () => set({ items: [] }),
+  clearCart: () => set({ items: [], clienteId: null }),
+  
+  setClienteId: (clienteId: string | null) => set({ clienteId }),
   
   getTotal: () => {
     return get().items.reduce((total, item) => total + item.subtotal, 0);
